@@ -13,3 +13,5 @@ class AppColors {
   static const Color border = Color(0xFFDCEBE5);
   static const Color peach = Color(0xFFFF9E7A);      // topli akcent (popust, bedž)
 }
+
+// boje za aplikaciju, definisane u AppColors klasi.
