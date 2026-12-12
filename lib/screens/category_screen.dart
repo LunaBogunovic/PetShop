@@ -1,112 +1,96 @@
 import 'package:flutter/material.dart';
-import '../consts/app_colors.dart';
-import '../data/pet_shop_data.dart';
+import 'package:provider/provider.dart';
+import '../consts/icon_map.dart';
+import '../consts/pet_types.dart';
+import '../models/category_model.dart';
+import '../providers/products_provider.dart';
+import '../widgets/chip_row.dart';
 import '../widgets/product_card.dart';
 
 class CategoryScreen extends StatefulWidget {
-  final String sectionTitle;
-  final List<PetProduct> items;
+  final CategoryModel category;
 
-  const CategoryScreen({
-    super.key,
-    required this.sectionTitle,
-    required this.items,
-  });
+  const CategoryScreen({super.key, required this.category});
 
   @override
   State<CategoryScreen> createState() => _CategoryScreenState();
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
-  String _selectedSubCategory = 'Sve';
-
-  List<String> get _subCategories {
-    final unique = <String>{'Sve'};
-    for (final item in widget.items) {
-      unique.add(item.subCategory);
-    }
-    return unique.toList();
-  }
-
-  List<PetProduct> get _filteredItems {
-    if (_selectedSubCategory == 'Sve') {
-      return widget.items;
-    }
-    return widget.items
-        .where((item) => item.subCategory == _selectedSubCategory)
-        .toList();
-  }
+  int _subIndex = 0; // 0 = "Sve"
+  int _petIndex = 0; // 0 = "Svi"
 
   @override
   Widget build(BuildContext context) {
-    final subCategories = _subCategories;
-    final filtered = _filteredItems;
+    final provider = context.watch<ProductsProvider>();
+    final category = widget.category;
+    final subs = category.children;
+
+    // koje vrste ljubimaca postoje u ovoj kategoriji
+    final petTypeKeys = <String>[];
+    for (final p in provider.findByCategory(category.slug)) {
+      for (final t in p.petTypes) {
+        if (!petTypeKeys.contains(t)) petTypeKeys.add(t);
+      }
+    }
+
+    final selectedSlug =
+        _subIndex == 0 ? category.slug : subs[_subIndex - 1].slug;
+    final String? petType = _petIndex == 0 ? null : petTypeKeys[_petIndex - 1];
+    final items = provider.filterByPetType(
+      provider.findByCategory(selectedSlug),
+      petType,
+    );
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.sectionTitle,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
-          ),
+          category.name,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
       ),
       body: Column(
         children: [
-          if (subCategories.length > 2)
-            SizedBox(
-              height: 52,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                itemCount: subCategories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (context, index) {
-                  final sub = subCategories[index];
-                  final isSelected = sub == _selectedSubCategory;
-                  return ChoiceChip(
-                    label: Text(sub),
-                    selected: isSelected,
-                    selectedColor: AppColors.mintDark,
-                    backgroundColor: AppColors.mintLight,
-                    labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : AppColors.textDark,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13,
-                    ),
-                    side: BorderSide.none,
-                    onSelected: (_) {
-                      setState(() {
-                        _selectedSubCategory = sub;
-                      });
-                    },
-                  );
-                },
-              ),
+          if (subs.isNotEmpty)
+            ChipRow(
+              labels: ['Sve', ...subs.map((s) => s.name)],
+              selectedIndex: _subIndex,
+              onSelected: (i) => setState(() => _subIndex = i),
+            ),
+          if (petTypeKeys.length > 1)
+            ChipRow(
+              labels: ['Svi', ...petTypeKeys.map((t) => petTypeLabels[t] ?? t)],
+              selectedIndex: _petIndex,
+              onSelected: (i) => setState(() => _petIndex = i),
             ),
           Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(16),
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 260,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 0.72,
-              ),
-              itemCount: filtered.length,
-              itemBuilder: (context, index) {
-                final item = filtered[index];
-                return ProductCard(
-                  title: item.title,
-                  subtitle: item.subtitle,
-                  price: item.price,
-                  badgeText: item.badgeText,
-                  imageUrl: item.imageUrl,
-                  fallbackIcon: item.fallbackIcon,
-                );
-              },
-            ),
+            child: items.isEmpty
+                ? const Center(child: Text('Nema proizvoda.'))
+                : GridView.builder(
+                    padding: const EdgeInsets.all(16),
+                    gridDelegate:
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 260,
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      childAspectRatio: 0.72,
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      final catIcon =
+                          provider.findCategory(item.categorySlug)?.iconName ??
+                              'category';
+                      return ProductCard(
+                        title: item.name,
+                        subtitle: item.subtitle,
+                        price: item.priceText,
+                        badgeText: item.badge,
+                        imageUrl: item.imageUrl,
+                        fallbackIcon: iconFromName(catIcon),
+                      );
+                    },
+                  ),
           ),
         ],
       ),

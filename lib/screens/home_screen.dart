@@ -1,25 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../consts/app_colors.dart';
 import '../consts/app_constants.dart';
-import '../data/pet_shop_data.dart';
+import '../consts/icon_map.dart';
+import '../models/category_model.dart';
+import '../providers/products_provider.dart';
 import 'category_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  void _openCategory(
-    BuildContext context, {
-    required String title,
-    required List<PetProduct> items,
-  }) {
+  void _openCategory(BuildContext context, CategoryModel category) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => CategoryScreen(
-          sectionTitle: title,
-          items: items,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => CategoryScreen(category: category)),
     );
   }
 
@@ -45,10 +39,7 @@ class HomeScreen extends StatelessWidget {
                   color: AppColors.mintLight,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  icon,
-                  color: AppColors.mintDark,
-                ),
+                child: Icon(icon, color: AppColors.mintDark),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -61,10 +52,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(
-                Icons.chevron_right,
-                color: AppColors.textMuted,
-              ),
+              const Icon(Icons.chevron_right, color: AppColors.textMuted),
             ],
           ),
         ),
@@ -78,98 +66,36 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: const [
             Text(
               AppConstants.appName,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
-            const Text(
+            Text(
               AppConstants.appSubtitle,
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.textMuted,
-              ),
+              style: TextStyle(fontSize: 12, color: AppColors.textMuted),
             ),
           ],
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _buildSectionTile(
-            context,
-            title: 'Suva hrana',
-            icon: Icons.pets,
-            onTap: () => _openCategory(
-              context,
-              title: 'Suva hrana',
-              items: PetShopData.dryFood,
-            ),
-          ),
-          _buildSectionTile(
-            context,
-            title: 'Mokra hrana',
-            icon: Icons.restaurant,
-            onTap: () => _openCategory(
-              context,
-              title: 'Mokra hrana',
-              items: PetShopData.wetFood,
-            ),
-          ),
-          _buildSectionTile(
-            context,
-            title: 'Poslastice',
-            icon: Icons.cookie_outlined,
-            onTap: () => _openCategory(
-              context,
-              title: 'Poslastice',
-              items: PetShopData.treats,
-            ),
-          ),
-          _buildSectionTile(
-            context,
-            title: 'Igračke',
-            icon: Icons.toys,
-            onTap: () => _openCategory(
-              context,
-              title: 'Igračke',
-              items: PetShopData.toys,
-            ),
-          ),
-          _buildSectionTile(
-            context,
-            title: 'Nega',
-            icon: Icons.spa,
-            onTap: () => _openCategory(
-              context,
-              title: 'Nega',
-              items: PetShopData.care,
-            ),
-          ),
-          _buildSectionTile(
-            context,
-            title: 'Saveti',
-            icon: Icons.lightbulb_outline,
-            onTap: () => _openCategory(
-              context,
-              title: 'Saveti',
-              items: PetShopData.tips,
-            ),
-          ),
-          _buildSectionTile(
-            context,
-            title: 'Ostalo',
-            icon: Icons.checkroom,
-            onTap: () => _openCategory(
-              context,
-              title: 'Ostalo',
-              items: PetShopData.other,
-            ),
-          ),
-        ],
+      body: Consumer<ProductsProvider>(
+        builder: (context, provider, _) {
+          if (provider.isLoading && provider.categories.isEmpty) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              for (final cat in provider.categories)
+                _buildSectionTile(
+                  context,
+                  title: cat.name,
+                  icon: iconFromName(cat.iconName),
+                  onTap: () => _openCategory(context, cat),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
