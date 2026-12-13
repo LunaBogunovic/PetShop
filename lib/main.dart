@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'consts/app_constants.dart';
 import 'consts/app_theme.dart';
+import 'providers/cart_provider.dart';
 import 'providers/products_provider.dart';
-import 'screens/home_screen.dart';
+import 'screens/cart/cart_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/root_screen.dart';
+import 'screens/search_screen.dart';
 
 void main() {
   runApp(const NoaPetShopApp());
@@ -17,12 +21,19 @@ class NoaPetShopApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProductsProvider()..fetchAll()),
+        ChangeNotifierProvider(create: (_) => CartProvider()),
       ],
       child: MaterialApp(
         title: AppConstants.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
-        home: const HomeScreen(),
+        home: const RootScreen(),
+        routes: {
+          RootScreen.routeName: (context) => const RootScreen(),
+          SearchScreen.routeName: (context) => const SearchScreen(),
+          CartScreen.routeName: (context) => const CartScreen(),
+          ProfileScreen.routeName: (context) => const ProfileScreen(),
+        },
       ),
     );
   }
