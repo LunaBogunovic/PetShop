@@ -32,6 +32,10 @@ class ProductsProvider with ChangeNotifier {
     return null;
   }
 
+    List<ProductModel> latestProducts(int count) {
+    return _products.reversed.take(count).toList();
+  }
+
   CategoryModel? findCategory(String slug) {
     for (final c in _categories) {
       if (c.slug == slug) return c;
