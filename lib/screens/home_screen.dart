@@ -7,6 +7,7 @@ import '../providers/products_provider.dart';
 import '../widgets/products/ctg_rounded_widget.dart';
 import '../widgets/products/latest_arrival.dart';
 import '../widgets/title_text.dart';
+import 'inner_screen/product_details.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -121,7 +122,17 @@ class HomeScreen extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemCount: latest.length,
                           itemBuilder: (context, index) {
-                            return LatestArrivalWidget(product: latest[index]);
+                                                        return LatestArrivalWidget(
+                              product: latest[index],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => ProductDetailsScreen(
+                                    product: latest[index],
+                                  ),
+                                ),
+                              ),
+                            );
                           },
                         ),
                       ),

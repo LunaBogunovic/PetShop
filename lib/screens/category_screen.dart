@@ -6,7 +6,7 @@ import '../models/category_model.dart';
 import '../providers/products_provider.dart';
 import '../widgets/chip_row.dart';
 import '../widgets/product_card.dart';
-
+import 'inner_screen/product_details.dart';
 class CategoryScreen extends StatefulWidget {
   final CategoryModel category;
 
@@ -76,18 +76,26 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       childAspectRatio: 0.72,
                     ),
                     itemCount: items.length,
-                    itemBuilder: (context, index) {
+                                        itemBuilder: (context, index) {
                       final item = items[index];
                       final catIcon =
                           provider.findCategory(item.categorySlug)?.iconName ??
                               'category';
-                      return ProductCard(
-                        title: item.name,
-                        subtitle: item.subtitle,
-                        price: item.priceText,
-                        badgeText: item.badge,
-                        imageUrl: item.imageUrl,
-                        fallbackIcon: iconFromName(catIcon),
+                      return GestureDetector(
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ProductDetailsScreen(product: item),
+                          ),
+                        ),
+                        child: ProductCard(
+                          title: item.name,
+                          subtitle: item.subtitle,
+                          price: item.priceText,
+                          badgeText: item.badge,
+                          imageUrl: item.imageUrl,
+                          fallbackIcon: iconFromName(catIcon),
+                        ),
                       );
                     },
                   ),
