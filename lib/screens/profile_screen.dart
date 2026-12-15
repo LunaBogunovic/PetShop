@@ -5,8 +5,9 @@ import '../providers/user_provider.dart';
 import '../widgets/empty_bag.dart';
 import '../widgets/subtitle_text.dart';
 import '../widgets/title_text.dart';
-import 'auth/auth_screen.dart';
+import 'auth/login.dart';
 import 'inner_screen/wishlist.dart';
+import 'inner_screen/view_recently.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const routeName = '/ProfileScreen';
@@ -27,7 +28,7 @@ class ProfileScreen extends StatelessWidget {
           buttonText: 'Prijava / Registracija',
           onPressed: () => Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => const AuthScreen()),
+            MaterialPageRoute(builder: (_) => const LoginScreen()),
           ),
         ),
       );
@@ -100,6 +101,22 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
               ),
+                Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.history,
+                    color: AppColors.mintDark,
+                  ),
+                  title: const Text('Nedavno pregledano'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    ViewedRecentlyScreen.routeName,
+                  ),
+                ),
+              ),
+                 
+
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: () => context.read<UserProvider>().logout(),

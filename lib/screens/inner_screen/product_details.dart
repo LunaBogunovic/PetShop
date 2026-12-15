@@ -10,6 +10,7 @@ import '../../widgets/product_image.dart';
 import '../../widgets/products/latest_arrival.dart';
 import '../../widgets/subtitle_text.dart';
 import '../../widgets/title_text.dart';
+import '../../providers/viewed_recently_provider.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({super.key, required this.product});
@@ -18,6 +19,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+        context.read<ViewedProdProvider>().addViewedProd(productId: product.id);
     final products = context.watch<ProductsProvider>();
     final cart = context.watch<CartProvider>();
     final category = products.findCategory(product.categorySlug);
