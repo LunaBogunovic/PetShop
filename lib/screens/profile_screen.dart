@@ -1,4 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../consts/app_colors.dart';
+import '../providers/user_provider.dart';
+import '../widgets/empty_bag.dart';
+import '../widgets/subtitle_text.dart';
+import '../widgets/title_text.dart';
+import 'auth/auth_screen.dart';
+import 'inner_screen/wishlist.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const routeName = '/ProfileScreen';
@@ -6,8 +14,102 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Profil')));
+    final userProvider = context.watch<UserProvider>();
+    final user = userProvider.user;
+
+    if (user == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Profil')),
+        body: EmptyBagWidget(
+          icon: Icons.person_outline,
+          title: 'Niste prijavljeni',
+          subtitle: 'Prijavite se da biste poručivali i pratili porudžbine',
+          buttonText: 'Prijava / Registracija',
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const AuthScreen()),
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Profil')),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 30,
+                        backgroundColor: AppColors.mintLight,
+                        child: Text(
+                          user.name.isEmpty ? '?' : user.name[0].toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.mintDark,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TitlesTextWidget(label: user.name, fontSize: 18),
+                            const SizedBox(height: 4),
+                            SubtitleTextWidget(
+                              label: user.email,
+                              fontSize: 14,
+                              color: AppColors.textMuted,
+                            ),
+                            if (user.isAdmin) ...[
+                              const SizedBox(height: 8),
+                              const Chip(
+                                label: Text('Administrator'),
+                                backgroundColor: AppColors.mintLight,
+                                side: BorderSide.none,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Card(
+                child: ListTile(
+                 leading: const Icon(
+                    Icons.favorite_border,
+                    color: AppColors.mintDark,
+                  ),
+                  title: const Text('Omiljeni'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    WishlistScreen.routeName,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => context.read<UserProvider>().logout(),
+                icon: const Icon(Icons.logout),
+                label: const Text('Odjavi se'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
-
-//privremeni

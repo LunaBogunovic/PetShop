@@ -8,6 +8,9 @@ import 'screens/cart/cart_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/root_screen.dart';
 import 'screens/search_screen.dart';
+import 'providers/user_provider.dart';
+import 'providers/wishlist_provider.dart';
+import 'screens/inner_screen/wishlist.dart';
 
 void main() {
   runApp(const NoaPetShopApp());
@@ -22,6 +25,8 @@ class NoaPetShopApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ProductsProvider()..fetchAll()),
         ChangeNotifierProvider(create: (_) => CartProvider()),
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => WishlistProvider()),
       ],
       child: MaterialApp(
         title: AppConstants.appName,
@@ -33,6 +38,7 @@ class NoaPetShopApp extends StatelessWidget {
           SearchScreen.routeName: (context) => const SearchScreen(),
           CartScreen.routeName: (context) => const CartScreen(),
           ProfileScreen.routeName: (context) => const ProfileScreen(),
+         WishlistScreen.routeName: (context) => const WishlistScreen(),
         },
       ),
     );

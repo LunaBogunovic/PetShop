@@ -7,6 +7,7 @@ import '../widgets/chip_row.dart';
 import '../widgets/empty_bag.dart';
 import '../widgets/product_card.dart';
 import 'inner_screen/product_details.dart';
+import '../widgets/products/product_widget.dart';
 
 class SearchScreen extends StatefulWidget {
   static const routeName = '/SearchScreen';
@@ -63,25 +64,7 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
         itemCount: results.length,
         itemBuilder: (context, index) {
-          final item = results[index];
-          final iconName =
-              provider.findCategory(item.categorySlug)?.iconName ?? 'category';
-          return GestureDetector(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => ProductDetailsScreen(product: item),
-              ),
-            ),
-            child: ProductCard(
-              title: item.name,
-              subtitle: item.subtitle,
-              price: item.priceText,
-              badgeText: item.badge,
-              imageUrl: item.imageUrl,
-              fallbackIcon: iconFromName(iconName),
-            ),
-          );
+          return ProductWidget(product: results[index]);
         },
       );
     }
