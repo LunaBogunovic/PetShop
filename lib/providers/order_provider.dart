@@ -48,4 +48,13 @@ class OrderProvider with ChangeNotifier {
     _orders[index] = _orders[index].copyWith(status: OrderStatus.cancelled);
     notifyListeners();
   }
+  // Sve porudžbine (za administratora)
+  List<OrderModel> get allOrders => _orders.reversed.toList();
+
+  void updateStatus(String orderId, OrderStatus newStatus) {
+    final index = _orders.indexWhere((o) => o.id == orderId);
+    if (index == -1) return;
+    _orders[index] = _orders[index].copyWith(status: newStatus);
+    notifyListeners();
+  }
 }

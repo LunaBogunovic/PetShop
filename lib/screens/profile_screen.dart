@@ -10,6 +10,7 @@ import 'inner_screen/wishlist.dart';
 import 'inner_screen/view_recently.dart';
 import 'inner_screen/tips_screen.dart';
 import 'inner_screen/orders_screen.dart';
+import 'admin/admin_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const routeName = '/ProfileScreen';
@@ -88,6 +89,28 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              if (user.isAdmin) ...[
+                const SizedBox(height: 12),
+                Card(
+                  color: AppColors.mintLight,
+                  child: ListTile(
+                    leading: const Icon(
+                      Icons.admin_panel_settings_outlined,
+                      color: AppColors.mintDark,
+                    ),
+                    title: const Text(
+                      'Admin panel',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('Upravljanje proizvodima, porudžbinama i savetima'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AdminScreen.routeName,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               Card(
                 child: ListTile(

@@ -65,4 +65,22 @@ class ProductsProvider with ChangeNotifier {
         .where((p) => p.name.toLowerCase().contains(q))
         .toList();
   }
+  // --- ADMIN CRUD OPERACIJE (kasnije se vezuju na REST API) ---
+  void addProduct(ProductModel product) {
+    _products.insert(0, product);
+    notifyListeners();
+  }
+
+  void updateProduct(ProductModel updated) {
+    final index = _products.indexWhere((p) => p.id == updated.id);
+    if (index != -1) {
+      _products[index] = updated;
+      notifyListeners();
+    }
+  }
+
+  void deleteProduct(String id) {
+    _products.removeWhere((p) => p.id == id);
+    notifyListeners();
+  }
 }

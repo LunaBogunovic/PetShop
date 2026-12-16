@@ -17,6 +17,7 @@ import 'providers/tips_provider.dart';
 import 'screens/inner_screen/tips_screen.dart';
 import 'providers/order_provider.dart';
 import 'screens/inner_screen/orders_screen.dart';
+import 'screens/admin/admin_screen.dart';
 void main() {
   runApp(const NoaPetShopApp());
 }
@@ -50,6 +51,7 @@ class NoaPetShopApp extends StatelessWidget {
           ViewedRecentlyScreen.routeName: (context) => const ViewedRecentlyScreen(),
           TipsScreen.routeName: (context) => const TipsScreen(),
           OrdersScreen.routeName: (context) => const OrdersScreen(),
+          AdminScreen.routeName: (context) => const AdminScreen(),
         },
       ),
     );

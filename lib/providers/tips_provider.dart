@@ -19,4 +19,22 @@ class TipsProvider with ChangeNotifier {
   }
 
   List<TipModel> latest(int count) => _tips.take(count).toList();
+  // --- ADMIN CRUD OPERACIJE ---
+  void addTip(TipModel tip) {
+    _tips.insert(0, tip);
+    notifyListeners();
+  }
+
+  void updateTip(TipModel updated) {
+    final index = _tips.indexWhere((t) => t.id == updated.id);
+    if (index != -1) {
+      _tips[index] = updated;
+      notifyListeners();
+    }
+  }
+
+  void deleteTip(String id) {
+    _tips.removeWhere((t) => t.id == id);
+    notifyListeners();
+  }
 }
