@@ -9,6 +9,7 @@ import 'auth/login.dart';
 import 'inner_screen/wishlist.dart';
 import 'inner_screen/view_recently.dart';
 import 'inner_screen/tips_screen.dart';
+import 'inner_screen/orders_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const routeName = '/ProfileScreen';
@@ -102,6 +103,21 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.receipt_long_outlined,
+                    color: AppColors.mintDark,
+                  ),
+                  title: const Text('Moje porudžbine'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    OrdersScreen.routeName,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
                 Card(
                 child: ListTile(
                   leading: const Icon(

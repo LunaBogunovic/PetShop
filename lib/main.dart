@@ -15,6 +15,8 @@ import 'providers/viewed_recently_provider.dart';
 import 'screens/inner_screen/view_recently.dart';
 import 'providers/tips_provider.dart';
 import 'screens/inner_screen/tips_screen.dart';
+import 'providers/order_provider.dart';
+import 'screens/inner_screen/orders_screen.dart';
 void main() {
   runApp(const NoaPetShopApp());
 }
@@ -32,6 +34,7 @@ class NoaPetShopApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => WishlistProvider()),
         ChangeNotifierProvider(create: (_) => ViewedProdProvider()),
         ChangeNotifierProvider(create: (_) => TipsProvider()..fetchAll()),
+        ChangeNotifierProvider(create: (_) => OrderProvider()),
       ],
       child: MaterialApp(
         title: AppConstants.appName,
@@ -46,6 +49,7 @@ class NoaPetShopApp extends StatelessWidget {
           WishlistScreen.routeName: (context) => const WishlistScreen(),
           ViewedRecentlyScreen.routeName: (context) => const ViewedRecentlyScreen(),
           TipsScreen.routeName: (context) => const TipsScreen(),
+          OrdersScreen.routeName: (context) => const OrdersScreen(),
         },
       ),
     );

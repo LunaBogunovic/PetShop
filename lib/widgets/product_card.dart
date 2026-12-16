@@ -1,120 +1,114 @@
 import 'package:flutter/material.dart';
 import '../consts/app_colors.dart';
+import 'product_art.dart';
 
 class ProductCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String price;
-  final String? badgeText;
-  final String imageUrl;
-  final IconData fallbackIcon;
-
   const ProductCard({
     super.key,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.price,
     this.badgeText,
-    required this.imageUrl,
-    this.fallbackIcon = Icons.pets,
+    this.imageUrl,
+    required this.fallbackIcon,
   });
 
-  Widget _buildFallback() {
-    return Container(
-      color: AppColors.mintLight,
-      child: Center(
-        child: Icon(
-          fallbackIcon,
-          size: 38,
-          color: AppColors.mintDark,
-        ),
-      ),
-    );
-  }
+  final String title;
+  final String? subtitle;
+  final String price;
+  final String? badgeText;
+  final String? imageUrl;
+  final IconData fallbackIcon;
 
   @override
   Widget build(BuildContext context) {
+    final hasBadge = badgeText != null && badgeText!.isNotEmpty;
+    final hasSubtitle = subtitle != null && subtitle!.isNotEmpty;
+
     return Card(
-      clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: AppColors.mintLight, width: 1.5),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Stack(
-            children: [
-              AspectRatio(
-                aspectRatio: 1.35,
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Image.network(
-                    imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _buildFallback(),
-                  ),
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ProductPicture(
+                  imageUrl: imageUrl,
+                  icon: fallbackIcon,
+                  seed: title,
                 ),
-              ),
-              if (badgeText != null && badgeText!.isNotEmpty)
-                Positioned(
-                  top: 8,
-                  left: 8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.peach,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      badgeText!,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                if (hasBadge)
+                  Positioned(
+                    top: 10,
+                    left: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.peach,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        badgeText!,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textDark,
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      color: AppColors.textDark,
-                    ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textDark,
                   ),
-                  const SizedBox(height: 4),
+                ),
+                if (hasSubtitle) ...[
+                  const SizedBox(height: 2),
                   Text(
-                    subtitle,
-                    maxLines: 2,
+                    subtitle!,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textMuted,
                     ),
                   ),
-                  const Spacer(),
-                  Text(
-                    price,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      color: AppColors.mintDark,
-                    ),
-                  ),
                 ],
-              ),
+                const SizedBox(height: 6),
+                Text(
+                  price,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.mintDark,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

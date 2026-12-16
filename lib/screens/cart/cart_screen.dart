@@ -7,6 +7,9 @@ import '../../widgets/cart/cart_item_widget.dart';
 import '../../widgets/empty_bag.dart';
 import '../../widgets/subtitle_text.dart';
 import '../../widgets/title_text.dart';
+import '../../providers/user_provider.dart';
+import '../../widgets/cart/checkout_sheet.dart';
+import '../auth/login.dart';
 
 class CartScreen extends StatelessWidget {
   static const routeName = '/CartScreen';
@@ -101,15 +104,30 @@ class CartScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                ElevatedButton(
+                               ElevatedButton(
                   onPressed: () {
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        const SnackBar(
-                          content: Text('Za porudžbinu je potrebna prijava'),
-                        ),
-                      );
+                    if (!context.read<UserProvider>().isLoggedIn) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: const Text(
+                              'Za porudžbinu je potrebna prijava',
+                            ),
+                            action: SnackBarAction(
+                              label: 'Prijavi se',
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const LoginScreen(),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      return;
+                    }
+                    CheckoutSheet.show(context);
                   },
                   child: const Text('Poruči'),
                 ),
