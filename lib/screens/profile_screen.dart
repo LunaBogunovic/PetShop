@@ -8,6 +8,7 @@ import '../widgets/title_text.dart';
 import 'auth/login.dart';
 import 'inner_screen/wishlist.dart';
 import 'inner_screen/view_recently.dart';
+import 'inner_screen/tips_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const routeName = '/ProfileScreen';
@@ -115,7 +116,21 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
               ),
-                 
+                Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.lightbulb_outline,
+                    color: AppColors.mintDark,
+                  ),
+                  title: const Text('Saveti'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    TipsScreen.routeName,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),  
 
               const SizedBox(height: 12),
               OutlinedButton.icon(
